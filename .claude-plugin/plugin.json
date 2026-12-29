@@ -1,0 +1,7 @@
+{
+  "name": "unpak",
+  "description": "Tools and skills for your own recurring work, built from your company's Unpak process map. People their company allows can also publish an artifact at a link for coworkers.",
+  "version": "1.0.0",
+  "author": { "name": "Unpak", "url": "https://unpak.ai" },
+  "homepage": "https://unpak.ai/help/claude"
+}
