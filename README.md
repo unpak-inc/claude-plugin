@@ -1,15 +1,15 @@
 # Unpak
 
-The Unpak plugin connects Claude to the tools and skills Unpak has set up for
-you at your company.
+Make an artifact with Claude, then share it as an app with secure sign-in.
 
-- **Your recurring work.** Tools and skills built from how your company works,
-  such as drafting a monthly plan from your planning files. Claude drafts, and
-  you check it before anything is saved.
-- **Publish an artifact for your coworkers.** Make it in Claude the way you
-  normally do. When it's ready, say "publish this to Unpak". You get a permanent
-  link, and you choose which coworkers can open it. They sign in with their work
-  account and don't need Claude.
+- **Publish an artifact.** Make it in Claude the way you normally do. When it's
+  ready, say "publish this to Unpak". You get a permanent link, and you choose
+  who at your company can open it. They sign in with their work account and
+  don't need Claude.
+- **Update it any time.** Change the artifact, then publish it again. The link,
+  the people and the saved data stay.
+- **Your recurring work.** If Unpak has set up tools and skills for your role,
+  they are here too.
 
 What you see depends on what your company has set up with Unpak.
 
@@ -28,4 +28,4 @@ Connect Unpak when Claude asks, and use the way your company chose:
 
 ## Help
 
-Ask whoever manages Unpak at your company, or visit https://unpak.ai.
+https://unpak.ai/help/claude/

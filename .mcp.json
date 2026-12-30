@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "unpak": { "type": "http", "url": "https://plugin.unpak.ai/mcp" }
+  }
+}

@@ -1,15 +1,15 @@
 ---
 name: publish-to-unpak
-description: Publish a finished artifact to Unpak at a private link coworkers open with their work account, or update one already there. Use when asked to publish, host or put something on Unpak, to share an artifact with coworkers through Unpak, or to update, check or undo an app on Unpak.
+description: Publish a finished artifact to Unpak at a private link that opens with a work account, or update one already there. Use when asked to publish, host or put something on Unpak, to share an artifact through Unpak, or to update, check or undo an app on Unpak.
 ---
 
 # Publish to Unpak
 
-The person makes an artifact in Claude the normal way and gets it how they want it. Publishing is the last step: Unpak hosts a copy at a permanent link, and the coworkers they choose open it with their work account. Coworkers don't need Claude.
+The person makes an artifact in Claude the normal way and gets it how they want it. Publishing is the last step: Unpak hosts a copy at a permanent link, and the people they choose open it with their work account. Those people don't need Claude.
 
 The artifact stays the working copy. Every later change is made to the artifact in Claude first, then published again to the same link.
 
-If the connector's `publish_app` tool isn't available, stop and say so: Unpak isn't connected, publishing isn't switched on for them, or it is unavailable right now. They can try again in a few minutes, then ask whoever manages Unpak at their company.
+If the connector's `publish_app` tool isn't available, stop and say so: Unpak isn't connected, publishing isn't switched on for them, or it is unavailable right now. They can try again in a few minutes, and access is set up between their company and Unpak.
 
 ## 1. Start from a finished artifact
 
@@ -50,10 +50,12 @@ Call `list_apps` unless the person has just given you the app's link.
 
 Call `publish_app` and follow what it returns.
 
-- Send the artifact's own file, exactly as it is. If the page has other files, send a zip with `index.html` at the top. Never retype the page or paste it as text. If you can't get the file itself, ask the person to download it from the artifact and attach it here.
-- A React component or a Markdown document isn't a web page yet. Build it into one HTML file that does the same, and tell the person you did.
+- Send the artifact's own file, exactly as it is. If the page has other files, send a zip with `index.html` at the top. Never retype the page or paste it as text. Write the artifact to a file when you make it, and publish that file.
+- A React component, a Markdown document, or a Claude sheet, doc or slide deck isn't a web page yet. Build it into one HTML file that does the same, and tell the person you did.
 - If the artifact declares database rules, pass them unchanged as `rules`. If it's an update and the artifact no longer has any, pass an empty list, or the old ones stay.
-- If you get an upload link, send the file to it, then call `upload_status`. If you can't send it from here, give the person the file and `browserLink`: they open the link, sign in and drop the file on the page. Tell them the link works once, for 25 minutes, and to tell you when it's done. Then call `upload_status`.
+- **The person never downloads or uploads anything.** Follow the `steps` that `publish_app` returns for where you are. In a Claude chat, that is a private "Publish to Unpak" page that sends the file with the person's Unpak connector. Say so in one short sentence, and that Claude will ask them to allow it the first time. Keep one such page, private to them, and reuse it. Never put a file on one that is shared. Never call `send_app_file` yourself.
+- Then call `upload_status` with `wait` set to 45. If the file hasn't arrived after the wait, ask them to choose **Allow** in the Publish to Unpak panel beside the chat, and check again.
+- If you can't make that page and your commands don't run on the person's own computer, you can't publish from here. Say so, and that they can ask for it in a Claude chat or in Claude Code. There is no page to upload a file on.
 
 It is published only when a tool answers with the app's link and version. Don't say so before that.
 
@@ -63,7 +65,7 @@ Keep it to a few lines:
 
 - the link
 - every warning that came back, in plain words
-- **For a new app:** only they can open it so far. To let others in, they open the link, choose **Share** and add coworkers at their company by work email, or open it to the whole company. **Can view** opens it, **Can use** also saves data in it, and **Full control** also publishes and shares it, and is only for coworkers Unpak has set up to publish. Unpak doesn't email anyone, so they send the link themselves.
+- **For a new app:** only they can open it so far. To let others in, they open the link, choose **Share** and add people at their company by work email, or open it to the whole company. **Can view** opens it, **Can use** also saves data in it, and **Full control** also publishes and shares it, and is only for people Unpak has set up to publish. Unpak doesn't email anyone, so they send the link themselves.
 - **For an update:** the link and the people are the same, and everyone who can open it now gets this version.
 
 You can't share, rename or delete an app. The person does that on the app's page: **Share** at the top, **Rename** and **Delete** in the menu beside it. Only the owner can delete. The link then stops working for everyone, and the owner can restore the app for 30 days.
@@ -74,7 +76,7 @@ You can't share, rename or delete an app. The person does that on the app's page
 - **It isn't clear whether it went through:** check with `list_apps` or `app_info` before trying again, so there aren't two.
 - **The upload link expired or was used:** call `upload_status` first, because the file may have gone through. Get a new link from `publish_app` only if it says failed or expired.
 - **The new version is wrong:** if they ask to undo it, that is the go-ahead. If they only say it is broken, offer. `app_info` lists the versions, and `roll_back_app` makes the earlier one live. Saved data doesn't go back, but the rules for who can read and change it do, so pass on any note it returns. The artifact still has the problem: offer to fix it there, and publish again when they say it's ready.
-- **A coworker can't open it:** ask what their page says.
+- **Someone can't open it:** ask what their page says.
   - "Nothing to open here": it shows the address they signed in with. The person checks that this address is under Share.
   - Microsoft asks for an administrator's approval: their IT approves it once for everyone.
   - "You cannot sign in here": they follow what the page says, which is to use their company account or contact Unpak.
