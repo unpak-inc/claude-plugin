@@ -1,6 +1,6 @@
 {
   "name": "unpak",
-  "description": "Make an artifact with Claude, then share it as an app with secure sign-in. For companies that work with Unpak.",
+  "description": "Use the tools your company has set up with Unpak, right in Claude.",
   "version": "1.0.0",
   "author": { "name": "Unpak", "url": "https://unpak.ai" },
   "homepage": "https://unpak.ai/help/claude/",
